@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartiki AI Financial Planner</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fa;
+margin:0;
+padding:0;
+}
+
+header{
+background:#0d47a1;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+font-size:16px;
+}
+
+button{
+background:#0d47a1;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#1565c0;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+background:#e8f5e9;
+border-radius:8px;
+font-size:17px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Kartiki AI Financial Planner</h1>
+<p>Multi-Agent Financial Planning System</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Enter Your Financial Details</h2>
+
+<label>Monthly Income</label>
+<input type="number" id="income">
+
+<label>Monthly Expenses</label>
+<input type="number" id="expenses">
+
+<label>Total Debt</label>
+<input type="number" id="debt">
+
+<label>Current Savings</label>
+<input type="number" id="savings">
+
+<button onclick="analyze()">Generate AI Plan</button>
+
+<div id="output" class="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function analyze(){
+
+let income=parseFloat(document.getElementById("income").value)||0;
+let expenses=parseFloat(document.getElementById("expenses").value)||0;
+let debt=parseFloat(document.getElementById("debt").value)||0;
+let savings=parseFloat(document.getElementById("savings").value)||0;
+
+let balance=income-expenses;
+
+let budget="";
+let debtPlan="";
+let invest="";
+let priority="";
+
+if(balance<=0){
+budget="Budget Agent: Reduce unnecessary expenses immediately.";
+}else{
+budget="Budget Agent: Save ₹"+balance+" every month.";
+}
+
+if(debt>100000){
+debtPlan="Debt Strategy Agent: High debt detected. Pay debt before investing.";
+}else if(debt>0){
+debtPlan="Debt Strategy Agent: Continue EMI and make extra payments if possible.";
+}else{
+debtPlan="Debt Strategy Agent: No debt detected.";
+}
+
+if(savings<income*3){
+invest="Investment Agent: Build an emergency fund first.";
+}else{
+invest="Investment Agent: Start SIPs and diversified investments.";
+}
+
+priority="<h3>Coordinator Agent Final Decision</h3>";
+
+priority+="<ol>";
+priority+="<li>Control monthly expenses.</li>";
+priority+="<li>Maintain emergency savings.</li>";
+priority+="<li>Pay high-interest debt.</li>";
+priority+="<li>Invest remaining surplus.</li>";
+priority+="</ol>";
+
+document.getElementById("output").innerHTML=
+"<h2>AI Recommendations</h2><br>"
++budget+"<br><br>"
++debtPlan+"<br><br>"
++invest+"<br><br>"
++priority;
+
+}
+
+</script>
+
+</body>
+</html>
